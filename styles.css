@@ -1,0 +1,126 @@
+/* VarsityPay web — design basis: varsitypay-design v2 (marketplace home v2,
+   vendor dashboard, services v2) for layout, plus Victor's picks from his
+   design bookmarks (~/workspace/design-bookmarks.md):
+   - backgrounds.supply: soft glossy gradients behind the glass
+   - grainient.supply: a subtle grain on glass so it never looks flat
+   - 3dicons.co: glossy 3D-style icons (drawn here as inline SVG with
+     radial gradients, inspired by, not copied from, that style)
+   - 60fps.design: only transform/opacity animate, so motion stays at 60fps
+   - supply components: glass cards, buttons and panels
+   - scrolltide.co: cards reveal as you scroll the marketplace feed
+   Rules kept from the picks: frosted glass, but text stays dark on a
+   light panel so it stays readable; blur only on a few panels so the
+   page stays fast. Plain CSS transitions — no React, no Motion library
+   (see README). */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --green: #0a6b33; --green-dark: #083d1e; --bg: #f7f7f5; --line: rgba(255,255,255,.7);
+  --muted: #5b6470; --amber-bg: #fdf1d7; --amber: #8a5a00; --red-bg: #fdecea; --red: #9b1c1c;
+  --glass: rgba(255,255,255,.62); --glass-strong: rgba(255,255,255,.78);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+body { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: #1a1a1a;
+  background: linear-gradient(160deg, #e8f3ea 0%, #f7f7f5 35%, #eef4ff 70%, #fdf3e3 100%);
+  background-attachment: fixed; min-height: 100vh; }
+.app { max-width: 480px; margin: 0 auto; min-height: 100vh; position: relative; padding-bottom: 76px; overflow-x: hidden; }
+.head { color: #fff; padding: 16px 16px 14px; border-radius: 0 0 24px 24px;
+  background: linear-gradient(135deg, #0a6b33 0%, #0e8a44 45%, #0a6b33 100%);
+  box-shadow: 0 8px 24px rgba(10,107,51,.28); position: relative; overflow: hidden; }
+.head::after { content: ""; position: absolute; inset: 0; background: var(--grain); pointer-events: none; }
+.head .loc { font-size: 13px; font-weight: 600; opacity: .92; position: relative; }
+.head h1 { font-size: 22px; font-weight: 800; margin-top: 6px; letter-spacing: -.3px; position: relative; }
+.head small { display: block; font-size: 13px; font-weight: 400; opacity: .88; margin-top: 2px; position: relative; }
+.payrow { display: flex; gap: 8px; margin-top: 10px; position: relative; }
+.paypill { flex: 1; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.4);
+  color: #fff; border-radius: 12px; padding: 8px 10px; font-size: 12.5px; font-weight: 600;
+  display: flex; justify-content: space-between; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.testnet { margin-top: 10px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.25); border-radius: 10px; padding: 7px 10px; font-size: 12px; line-height: 1.45; position: relative; }
+.testnet a { color: #fff; }
+.rolebar { display: flex; gap: 8px; padding: 12px 16px 0; align-items: center; flex-wrap: wrap; }
+.rolebar span { font-size: 13px; font-weight: 700; }
+.rolebar button, .chip { padding: 7px 13px; border-radius: 20px; background: var(--glass-strong); border: 1px solid var(--line);
+  font-size: 13px; font-weight: 600; color: #333; cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: background .15s ease, color .15s ease, transform .12s ease; }
+.rolebar button:active, .chip:active { transform: scale(.95); }
+.rolebar button.on, .chip.on { background: var(--green); color: #fff; border-color: var(--green); }
+.sec { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 16px 8px; }
+.sec h2 { font-size: 16px; font-weight: 800; letter-spacing: -.2px; }
+.sec p { font-size: 12.5px; color: var(--muted); }
+.card { background: var(--glass); border: 1px solid var(--line); border-radius: 18px; margin: 0 16px 10px; padding: 13px;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 18px rgba(20,40,25,.07); position: relative; overflow: hidden;
+  transition: box-shadow .2s ease, transform .2s ease, opacity .35s ease; }
+.card::before { content: ""; position: absolute; inset: 0; background: var(--grain); pointer-events: none; }
+.card:hover { box-shadow: 0 8px 24px rgba(20,40,25,.12); transform: translateY(-1px); }
+/* scroll reveal (scrolltide inspiration): transform + opacity only, 60fps */
+.reveal { opacity: 0; transform: translateY(14px); }
+.reveal.in { opacity: 1; transform: translateY(0); }
+.vcard { display: flex; gap: 12px; align-items: center; }
+.vcard img { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; flex-shrink: 0; box-shadow: 0 3px 10px rgba(0,0,0,.15); }
+.vcard .vn { font-size: 15px; font-weight: 700; }
+.vcard .vm { font-size: 12.5px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 12px; margin-top: 6px; }
+.badge.g { background: #d9efdf; color: var(--green); }
+.badge.a { background: var(--amber-bg); color: var(--amber); }
+.badge.r { background: var(--red-bg); color: var(--red); }
+.badge.n { background: #ececec; color: #4b5563; }
+.food { display: flex; gap: 12px; align-items: center; }
+.food img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; flex-shrink: 0; }
+.food .fi { flex: 1; }
+.food .fn { font-size: 14px; font-weight: 700; }
+.food .fv { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.food .fp { font-size: 14px; font-weight: 700; margin-top: 4px; }
+.plus, .minus { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(145deg, #0e8a44, #0a6b33); color: #fff;
+  font-size: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: none;
+  cursor: pointer; box-shadow: 0 3px 8px rgba(10,107,51,.35); transition: transform .12s ease; }
+.plus:active, .minus:active { transform: scale(.88); }
+.minus { background: rgba(255,255,255,.85); border: 1.5px solid #d5d5d2; color: var(--green); box-shadow: none; }
+.qty { font-size: 14px; font-weight: 700; min-width: 20px; text-align: center; }
+.cartbar { margin: 2px 16px 0; background: linear-gradient(135deg, #0e8a44, #0a6b33); color: #fff; border: none;
+  border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; font-size: 14px; font-weight: 700;
+  cursor: pointer; width: calc(100% - 32px); box-shadow: 0 6px 16px rgba(10,107,51,.35); transition: transform .12s ease, opacity .15s ease; }
+.cartbar:active { transform: scale(.98); }
+.cartbar:disabled { background: #9aa5a0; box-shadow: none; cursor: default; }
+.btn { display: inline-block; background: linear-gradient(135deg, #0e8a44, #0a6b33); color: #fff; border: none; border-radius: 12px;
+  padding: 10px 14px; font-size: 14px; font-weight: 700; cursor: pointer; margin: 4px 4px 0 0;
+  box-shadow: 0 3px 10px rgba(10,107,51,.25); transition: transform .12s ease, opacity .15s ease; }
+.btn:active { transform: scale(.96); }
+.btn:disabled { background: #9aa5a0; box-shadow: none; cursor: default; }
+.btn.ghost { background: rgba(255,255,255,.8); color: var(--green); border: 1.5px solid var(--green); box-shadow: none; }
+.btn.danger { background: rgba(255,255,255,.8); color: var(--red); border: 1.5px solid var(--red); box-shadow: none; }
+.notice { border-radius: 14px; padding: 11px 12px; font-size: 13.5px; line-height: 1.5; margin: 0 16px 10px; transition: opacity .2s ease; }
+.notice.a { background: var(--amber-bg); color: #5c3d00; }
+.notice.r { background: var(--red-bg); color: #6b1212; }
+.notice.g { background: #d9efdf; color: #0a4d24; }
+.notice code { font-size: 12px; word-break: break-all; }
+.steps { display: flex; gap: 4px; margin: 10px 0 4px; }
+.steps div { flex: 1; height: 5px; border-radius: 3px; background: #dfe3df; transition: background .3s ease; }
+.steps div.done { background: var(--green); }
+.steps div.now { background: #ffb020; }
+.ordline { font-size: 13.5px; line-height: 1.55; }
+.ordline b { font-weight: 700; }
+.mono { font-family: ui-monospace, monospace; font-size: 11.5px; word-break: break-all; color: #4b5563; }
+.view { display: none; }
+.view.on { display: block; animation: fade .25s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 480px; height: 62px;
+  background: rgba(255,255,255,.75); border-top: 1px solid rgba(255,255,255,.8); display: flex; z-index: 10;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 -4px 18px rgba(20,40,25,.08); }
+.nav button { flex: 1; background: none; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; color: #8a8f98; font-weight: 600; cursor: pointer; transition: color .15s ease, transform .12s ease; }
+.nav button:active { transform: scale(.94); }
+.nav button.on { color: var(--green); }
+input, select { width: 100%; padding: 9px 10px; border: 1px solid #d8d8d5; border-radius: 10px; font-size: 14px; margin-top: 6px; background: rgba(255,255,255,.85); }
+label { font-size: 12.5px; font-weight: 700; color: #4b5563; display: block; margin-top: 10px; }
+.small { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.hidden { display: none !important; }
+.site-footer { margin: 18px 16px 0; padding: 14px; border-radius: 18px; background: var(--glass);
+  border: 1px solid var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 18px rgba(20,40,25,.07); }
+.site-footer .foot-title { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+.site-footer .foot-links { display: flex; gap: 14px; flex-wrap: wrap; margin: 8px 0; }
+.site-footer .foot-links a { font-size: 13px; font-weight: 700; color: var(--green); text-decoration: none; }
+.site-footer .foot-links a:active { opacity: .6; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  * { transition: none !important; animation: none !important; }
+}

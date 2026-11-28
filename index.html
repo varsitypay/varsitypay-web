@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VarsityPay — Campus marketplace, UNIUYO</title>
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+</head>
+<body>
+<div class="app">
+  <div class="head">
+    <div class="loc">University of Uyo — Main Campus</div>
+    <h1>VarsityPay</h1>
+    <small>Food, first. Pay with test USDC on Stellar.</small>
+    <div class="payrow">
+      <div class="paypill"><span>Pay with USDC</span><span>$</span></div>
+      <div class="paypill"><span>Escrow holds it</span><span>&#128274;</span></div>
+    </div>
+    <div class="testnet" id="netline">Connecting to the API…</div>
+  </div>
+
+  <div class="rolebar">
+    <span>Acting as:</span>
+    <button id="role-buyer" class="on">Buyer</button>
+    <button id="role-vendor">Vendor</button>
+    <button id="role-admin">Admin</button>
+    <span class="small" id="role-note">No login yet — the API trusts the user id you pick. Real auth comes later.</span>
+  </div>
+
+  <!-- SHOP -->
+  <section class="view on" id="view-shop">
+    <div class="sec"><h2>Canteens near you</h2><p id="shop-status">Loading…</p></div>
+    <div id="vendors"></div>
+    <div class="sec"><h2 id="menu-title">Menu</h2><p>Test USDC — prices are in test USDC, not Naira</p></div>
+    <div id="menu"></div>
+    <button class="cartbar" id="cartbar" disabled>Cart is empty</button>
+    <div id="order-result"></div>
+    <div class="sec"><h2>Testnet setup</h2></div>
+    <div class="card">
+      <div class="ordline"><b>Demo data, one tap.</b> Creates the test buyer, the two test vendors and the admin on the API, and sets Mama Ndi's menu. Safe to tap again — existing users are left alone.</div>
+      <button class="btn" id="setup-btn">Set up test data</button>
+      <div class="small" id="setup-result" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- ORDERS -->
+  <section class="view" id="view-orders">
+    <div class="sec"><h2>My orders</h2><p>Escrow: Funded → Released / Refunded</p></div>
+    <div id="orders"></div>
+    <div class="card">
+      <div class="ordline"><b>How escrow works here.</b> You fund the order and the money sits in the Soroban escrow contract. Confirm delivery and it goes to the vendor. Cancel, or an admin refund, and it comes back to you. The contract blocks a double release.</div>
+      <div class="mono" id="escrow-link"></div>
+    </div>
+  </section>
+
+  <!-- VENDOR -->
+  <section class="view" id="view-vendor">
+    <div class="sec"><h2>Vendor dashboard</h2><p id="vendor-status">Loading…</p></div>
+    <div id="vendor-card"></div>
+    <div class="sec"><h2>Incoming orders</h2></div>
+    <div id="vendor-orders"></div>
+    <div class="sec"><h2>Menu and availability</h2></div>
+    <div class="card">
+      <label>Menu (one per line: name | price in test USDC)</label>
+      <textarea id="menu-edit" rows="4" style="width:100%;padding:9px 10px;border:1px solid #e8e8e6;border-radius:9px;font-size:14px;margin-top:6px">Jollof Rice + Chicken | 1.50
+Fried Rice + Chicken | 1.00
+Shawarma | 2.00
+Amala + Egusi | 1.20</textarea>
+      <button class="btn" id="menu-save">Save menu</button>
+      <button class="btn ghost" id="avail-toggle">Set unavailable</button>
+      <div class="small" id="menu-result" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="foot-title">VarsityPay — campus marketplace, UNIUYO</div>
+    <div class="small">Stellar testnet only. Test USDC, not real money. Payments sit in a Soroban escrow until delivery is confirmed.</div>
+    <div class="foot-links">
+      <a href="https://stellar.expert/explorer/testnet/contract/CCAUF75IDUZRKZNJATBL3AYPIT3C5JXXB3NH4NMXAUZYYXFZTXVLQSKK" target="_blank" rel="noopener">Escrow contract</a>
+      <a href="https://github.com/varsitypay/varsitypay-api" target="_blank" rel="noopener">API repo</a>
+      <a href="https://github.com/varsitypay/varsitypay-contracts" target="_blank" rel="noopener">Contracts repo</a>
+    </div>
+    <div class="small">Wave 12 core build — food first.</div>
+  </footer>
+
+  <nav class="nav">
+    <button id="nav-shop" class="on">&#127968;<span>Shop</span></button>
+    <button id="nav-orders">&#128203;<span>Orders</span></button>
+    <button id="nav-vendor">&#128722;<span>Vendor</span></button>
+  </nav>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
