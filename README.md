@@ -29,8 +29,8 @@ Prices are in test USDC, because that is what the escrow moves.
 
 Layout and colours follow the v2 visuals (`~/workspace/varsitypay-design/`:
 marketplace home v2, vendor dashboard, services v2 — green #0a6b33,
-cards, bottom nav). The glossy, glassy feel follows Victor's picks
-from his checked design bookmarks (`~/workspace/design-bookmarks.md`,
+cards, bottom nav). The glossy, glassy feel follows the checked
+design bookmarks (`~/workspace/design-bookmarks.md`,
 "Checked 2026-11-28"). Nothing was bought and nothing was copied
 from those sites:
 
