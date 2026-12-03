@@ -16,7 +16,7 @@ npm start
 ## Layout
 
 - `index.html` — three views: Shop, Orders, Vendor, bottom nav
-- `styles.css` — v2 design + Victor's glassy picks (frosted glass,
+- `styles.css` — v2 design + glassy picks (frosted glass,
   soft gradients, grain, glossy buttons, scroll reveal). Only
   transform/opacity animate, for 60fps.
 - `app.js` — all API calls, cart, order flow, trustline display
